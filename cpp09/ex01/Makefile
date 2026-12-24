@@ -1,7 +1,7 @@
 srcs	=	main.cpp RPN.cpp
 objs	=	$(addprefix objs/, $(srcs:.cpp=.o))
 flags	=	-Wshadow  -Wall -Wextra -Werror -MMD \
-			-I. -std=c++98 -g3 -fsanitize=address
+			-I. -std=c++98 -g3 #-fsanitize=address
 Name	=	RPN
 
 all:	$(Name)
