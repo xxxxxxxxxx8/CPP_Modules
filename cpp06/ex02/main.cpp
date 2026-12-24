@@ -1,19 +1,20 @@
 #include <ABC.hpp>
+#include <cstdlib>
+#include <ctime>
+
+static void	identifyBoth(Base* p) {
+	std::cout << "pointer:   ";
+	identify(p);
+	std::cout << "reference: ";
+	identify(*p);
+	delete p;
+}
 
 int main() {
-
-	std::cout << "EX02 TESTS:\t"<<std::endl;
-	identify(0);
-	identify(generate());
-	identify(generate());
-	identify(generate());
-	identify(generate());
-	identify(generate());
-	identify(*generate());
-	identify(*generate());
-	identify(*generate());
-	identify(*generate());
-	identify(*generate());
-	identify(new Base());
-	identify(*new Base());
+	srand(time(0));
+	for (int i = 0; i < 5; i++)
+		identifyBoth(generate());
+	identifyBoth(new Base());
+	std::cout << "null:      ";
+	identify(NULL);
 }

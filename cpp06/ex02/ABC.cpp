@@ -1,17 +1,14 @@
 #include  <ABC.hpp>
 
 Base*	generate(void) {
-	srand(time(0));
-
-	 switch (rand() % 3) {
+	switch (rand() % 3) {
 		case DA:
 			return new A();
 		case DB:
 			return new B();
 		case DC:
 			return new C();
-
-	 }
+	}
 	 return NULL;
 }
 
@@ -50,19 +47,22 @@ void	identify(Base& p) {
 	try {
 		A&	pA = dynamic_cast<A&>(p);
 		std::cout << "A" << std::endl;
-		pA.~A();	return ;
+		(void)pA;
+		return ;
 	} catch (const std::exception& exp) {
 
 	} try {
 		B&	pB = dynamic_cast<B&>(p);
 		std::cout << "B" << std::endl;
-		pB.~B();	return ;
+		(void)pB;
+		return ;
 	} catch (const std::exception& exp) {
 
 	} try {
 		C&	pC = dynamic_cast<C&>(p);
 		std::cout << "C" << std::endl;
-		pC.~C();	return ;
+		(void)pC;
+		return ;
 	} catch (const std::exception& exp) {
 		std::cout << "unknown reference!!!" << std::endl;
 	}
