@@ -118,7 +118,7 @@ void	Account::_displayTimestamp( void )
 {
 	time_t t1 = time(0);
 	tm *t2 = localtime(&t1);
-	char buffer[18];
+	char buffer[20];
 	strftime(buffer, sizeof(buffer), "[%Y%m%d_%H%M%S] ", t2);
 	std::cout << buffer;
 }
